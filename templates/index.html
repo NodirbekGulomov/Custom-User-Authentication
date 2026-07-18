@@ -1,23 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
 </head>
+
 <body>
-    
-    {% if user.is_authenticated %}
-        <p>Xush kelibsiz, {{first_name}}!</p>
-        <p><a href="{% url 'profile' %}"></a></p>
-        <form action="{% url 'logout' %}" method="post">
-            {% csrf_token %}
-            <button type="submit">Logout</button>
-        </form>
-        {% else %}
-        <p><a href="{% url 'register' %}">Ro'yhatdan o'tish</a></p>
-        <p><a href="{% url 'login' %}">Kirish</a></p>
-    {% endif %}
-        
+  {% if user.is_authenticated %}
+  <p>Xush kelibsiz, {{ first_name }}!</p>
+  <p>
+    <a href="{% url 'profile' %}"></a>
+  </p>
+  <form action="{% url 'logout' %}" method="post">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+  </form>
+  {% else %}
+  <p>
+    <a href="{% url 'signup' %}">Ro'yhatdan o'tish</a>
+  </p>
+  <p>
+    <a href="{% url 'login' %}">Kirish</a>
+  </p>
+  {% endif %}
 </body>
+
 </html>

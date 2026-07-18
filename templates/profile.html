@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Profile</h2>
+    <form method="get">
+        {% csrf_token %}
+        <img src="user.profile.profile_image.url" alt="Profile image" width="200">
+        <p>Username: {{ profile_user.username }}</p>
+        <p>Email: {{ profile_user.email }}</p>
+        <p>Ism: {{ profile_user.first_name }}</p>
+        <p>Familiya: {{ profile_user.last_name }}</p>
+        <p>Telefon raqami: {{ profile_user.phone_number }}</p>
+        <p>Tug'ilgan sana: {{ profile_user.birth_date }}</p>
+        <p>Bio: {{ profile_user.bio }}</p>
+
+        <p><a href="{% url 'profile-edit' %}">Profile edit</a></p>
+    </form>
+</body>
+
+</html>
